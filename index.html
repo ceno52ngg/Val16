@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Заголовок и описание подставляются из SITE_CONFIG.meta (script.js) -->
+  <title>Val16 — Portfolio</title>
+  <meta name="description" content="Val16 — портфолио">
+  <meta name="theme-color" content="#0A0A0C">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Val16 — Portfolio">
+  <meta property="og:image" content="./assets/logo-full.jpeg">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
+
+  <!-- Шрифты лежат локально (assets/fonts) — сайт работает без внешних CDN -->
+  <link rel="preload" href="./assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script>try{var t=localStorage.getItem('val16-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+</head>
+<body>
+
+  <!-- ============ ШАПКА ============ -->
+  <header class="header" id="header">
+    <a class="header__logo" href="#top" aria-label="Val16 — наверх">
+      <img id="headerLogo" src="./assets/logo-static.webp" alt="Val16" width="104" height="32">
+    </a>
+
+    <nav class="header__nav" id="nav" aria-label="Основная навигация"><!-- ссылки из SITE_CONFIG.nav --></nav>
+
+    <div class="header__right">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Light / Dark">
+        <svg class="theme-toggle__sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="theme-toggle__moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang__btn" data-lang="ru" type="button">RU</button>
+        <span class="lang__sep">|</span>
+        <button class="lang__btn" data-lang="en" type="button">EN</button>
+      </div>
+      <a class="btn btn--sm header__cta" href="#contacts" data-i18n="header.cta">Связаться</a>
+      <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__nav" id="mobileNav"></nav>
+  </div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="particles" aria-hidden="true"></canvas>
+
+      <!-- технические подписи по углам (бруталистская «рамка») -->
+      <div class="hero__meta hero__meta--tl" data-i18n="hero.metaLeft"></div>
+      <div class="hero__meta hero__meta--tr" data-i18n="hero.metaRight"></div>
+
+      <div class="hero__inner">
+        <!-- Сборка логотипа из 3 слоёв: горы + маскот + надпись (слои двигаются за мышкой) -->
+        <div class="stage" id="stage" aria-label="Val16">
+          <img class="stage__layer stage__mountains" src="./assets/mountains.webp" alt="" data-depth="0.25" width="1248" height="535">
+          <img class="stage__layer stage__mascot" src="./assets/mascot.webp" alt="" data-depth="0.9" width="421" height="378">
+          <img class="stage__layer stage__logo" src="./assets/logo-static.webp" alt="Val16" data-depth="0.5" width="791" height="244">
+        </div>
+
+        <p class="hero__eyebrow mono" data-i18n="hero.eyebrow"></p>
+        <h1 class="hero__title" data-i18n="hero.motto"></h1>
+        <p class="hero__subtitle" data-i18n="hero.subtitle"></p>
+
+        <div class="hero__actions">
+          <a class="btn btn--black" href="#about"><span data-i18n="hero.btnResume"></span></a>
+          <a class="btn btn--white" href="#portfolio"><span data-i18n="hero.btnPortfolio"></span></a>
+          <a class="btn btn--link" href="#contacts"><span data-i18n="hero.btnContact"></span> <span class="arrow">↗</span></a>
+        </div>
+      </div>
+
+      <a class="hero__scroll mono" href="#scene"><span data-i18n="hero.scrollHint"></span><i></i></a>
+    </section>
+
+    <!-- ============ ПАРАЛЛАКС-СЦЕНА (горы + сноубордист) ============ -->
+    <section class="scene" id="scene" aria-hidden="true">
+      <div class="scene__sticky">
+        <div class="scene__grid"></div>
+        <div class="scene__row scene__row--1" id="sceneRow1"></div>
+        <img class="scene__mountains" id="sceneMountains" src="./assets/mountains.webp" alt="" loading="lazy" width="1248" height="535">
+        <img class="scene__mascot" id="sceneMascot" src="./assets/mascot.webp" alt="" loading="lazy" width="421" height="378">
+        <div class="scene__row scene__row--2" id="sceneRow2"></div>
+        <div class="scene__counter mono"><span id="sceneAlt">0000</span> M</div>
+        <div class="scene__progress" id="sceneProgress"></div>
+      </div>
+    </section>
+
+    <!-- ============ ОБО МНЕ / РЕЗЮМЕ ============ -->
+    <section class="section section--about" id="about">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__label mono" data-i18n="about.label"></span>
+          <h2 class="section__title" data-i18n="about.title"></h2>
+        </div>
+
+        <div class="about__intro reveal">
+          <p class="about__lead" data-i18n="about.intro"></p>
+          <div class="about__facts" id="aboutFacts"></div>
+        </div>
+
+        <h3 class="sub-title mono reveal" data-i18n="about.experienceTitle"></h3>
+        <ol class="exp" id="experience"></ol>
+
+        <h3 class="sub-title reveal" data-i18n="about.skillsTitle"></h3>
+        <div class="skills" id="skills"></div>
+
+        <div class="about__cv reveal" id="cvWrap">
+          <a class="btn btn--black" id="cvLink" href="#" target="_blank" rel="noopener"><span data-i18n="about.cvButton"></span> <span class="arrow">↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ПОРТФОЛИО ============ -->
+    <section class="section section--portfolio" id="portfolio">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__label mono" data-i18n="portfolio.label"></span>
+          <h2 class="section__title" data-i18n="portfolio.title"></h2>
+          <p class="section__desc" data-i18n="portfolio.subtitle"></p>
+        </div>
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- ============ КОНТАКТЫ ============ -->
+    <section class="section section--contacts" id="contacts">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__label mono" data-i18n="contacts.label"></span>
+          <h2 class="section__title section__title--huge" data-i18n="contacts.title"></h2>
+          <p class="section__desc" data-i18n="contacts.text"></p>
+        </div>
+        <div class="contacts" id="contactsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ ФУТЕР ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img class="footer__logo" src="./assets/logo-full.webp" alt="Val16" width="120" height="97" loading="lazy">
+      <p class="mono footer__copy" id="footerCopy"></p>
+      <p class="mono footer__note" data-i18n="footer.note"></p>
+      <a class="mono footer__top" href="#top" data-i18n="footer.toTop"></a>
+    </div>
+  </footer>
+
+  <noscript>
+    <p style="padding:120px 24px;font-family:monospace;text-align:center">Включите JavaScript, чтобы увидеть сайт. / Please enable JavaScript.</p>
+  </noscript>
+
+  <script src="./script.js"></script>
+</body>
+</html>

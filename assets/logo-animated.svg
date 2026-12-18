@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Val16 — анимированный логотип (исправленная версия для сайта).
+  Что поправлено относительно исходника:
+   - убран тёмный фон #121212 (был сплошной прямоугольник) — теперь фон прозрачный;
+   - белые буквы (#fff) заменены на чёрные (#000) — видны на белой шапке;
+   - убран @import Google Fonts (внутри <img> он всё равно не грузится) — системный жирный гротеск;
+   - viewBox обрезан по буквам (без пустых полей);
+   - добавлена CSS-анимация «жидкой волны» (в исходнике анимации не было).
+  Цвет букв меняется в переменной ниже: замените #000000 на нужный.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="300 95 600 270" width="600" height="270" role="img" aria-label="Val16">
+  <defs>
+    <style>
+      text {
+        fill: #000000;
+        stroke: #000000;
+        font-family: 'Arial Black', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+        font-weight: 900;
+        font-size: 158px;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+        paint-order: stroke fill;
+      }
+      .wave { transform-box: fill-box; transform-origin: 50% 100%; animation: bob 3.2s cubic-bezier(.45,0,.2,1) infinite; }
+      .wave text { animation: melt 3.2s cubic-bezier(.45,0,.2,1) infinite; }
+      .d1, .d1 text { animation-delay: 0s; }
+      .d2, .d2 text { animation-delay: .12s; }
+      .d3, .d3 text { animation-delay: .24s; }
+      .d4, .d4 text { animation-delay: .36s; }
+      .d5, .d5 text { animation-delay: .48s; }
+      .dot { animation-name: drop; animation-delay: .6s; }
+      .dot text { animation: none; stroke-width: 0; }
+
+      /* «Плавление» — толщина обводки + goo-фильтр дают эффект жидких букв */
+      @keyframes melt {
+        0%, 100% { stroke-width: 0; }
+        30%      { stroke-width: 8px; }
+        55%      { stroke-width: 2px; }
+      }
+      @keyframes bob {
+        0%, 100% { transform: translateY(0) scaleY(1); }
+        30%      { transform: translateY(-6px) scaleY(1.04); }
+        55%      { transform: translateY(0) scaleY(.98); }
+      }
+      @keyframes drop {
+        0%, 100% { transform: translateY(0); }
+        25%      { transform: translateY(-38px); }
+        45%      { transform: translateY(0) scaleY(.8); }
+        55%      { transform: translateY(-8px); }
+        65%      { transform: translateY(0); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wave, .wave text { animation: none; }
+      }
+    </style>
+    <filter id="goo" filterUnits="userSpaceOnUse" x="250" y="40" width="700" height="380" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+      <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="goo" />
+    </filter>
+  </defs>
+
+  <g filter="url(#goo)">
+    <g transform="translate(382 250) skewX(-8)"><g class="wave d1"><text text-anchor="middle" dy="0.35em">V</text></g></g>
+    <g transform="translate(488 250) skewX(-8)"><g class="wave d2"><text text-anchor="middle" dy="0.35em">a</text></g></g>
+    <g transform="translate(568 250) skewX(-8)"><g class="wave d3"><text text-anchor="middle" dy="0.35em">l</text></g></g>
+    <g transform="translate(646 250) skewX(-8)"><g class="wave d4"><text text-anchor="middle" dy="0.35em">1</text></g></g>
+    <g transform="translate(752 250) skewX(-8)"><g class="wave d5"><text text-anchor="middle" dy="0.35em">6</text></g></g>
+    <g transform="translate(832 250) skewX(-8)"><g class="wave dot"><text text-anchor="middle" dy="0.35em">.</text></g></g>
+  </g>
+</svg>
